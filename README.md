@@ -4,5 +4,6 @@
 
 ## Версии
 
-- **v1** (исходная): https://mikhailkostilev-ship-it.github.io/for-coffeemania-with-love/
-- **v2** (расширенная, «Почему это важно» по каждой идее): https://mikhailkostilev-ship-it.github.io/for-coffeemania-with-love/v2/
+- **Финальная**: https://mikhailkostilev-ship-it.github.io/for-coffeemania-with-love/
+- **v1** (исходная): https://mikhailkostilev-ship-it.github.io/for-coffeemania-with-love/v1/
+- **v2** (промежуточная): https://mikhailkostilev-ship-it.github.io/for-coffeemania-with-love/v2/
