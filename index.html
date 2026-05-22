@@ -185,17 +185,30 @@
     text-transform:uppercase;
     margin-top:10px;
   }
+  .heart-block{
+    margin:40px auto 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+  }
+  .heart-line{
+    flex:0 0 72px;
+    height:1px;
+    background:var(--accent);
+    opacity:.45;
+  }
   .heart{
-    margin:32px auto 0;
     display:block;
-    width:44px;
-    height:44px;
+    width:38px;
+    height:38px;
     color:var(--accent);
-    animation:pulse 3.6s ease-in-out infinite;
+    animation:pulse 2.8s ease-in-out infinite;
+    flex-shrink:0;
   }
   @keyframes pulse{
     0%,100%{transform:scale(1)}
-    50%{transform:scale(1.06)}
+    50%{transform:scale(1.12)}
   }
   @media (max-width:520px){
     main{padding:48px 20px 72px}
@@ -368,9 +381,13 @@
     <p>Ещё раз спасибо за этот яркий насыщенный день — и за решение, которое лежит в основе самой стажировки: поделиться своим уникальным опытом.</p>
     <p>Буду рада, если что-то из перечисленного окажется полезным.</p>
     <p class="signature">С пожеланиями процветания,<br>Виктория Акатьева-Костылева<span>For Coffeemania with Love</span></p>
-    <svg class="heart" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M16 27.5s-9.5-5.8-12-11.2C2 12 4 7 8.5 7c2.5 0 4.5 1.3 5.5 3 0.4 0.6 1.2 1 2 1s1.6-0.4 2-1c1-1.7 3-3 5.5-3 4.5 0 6.5 5 4.5 9.3-2.5 5.4-12 11.2-12 11.2z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <div class="heart-block" aria-hidden="true">
+      <span class="heart-line"></span>
+      <svg class="heart" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 28 C 16 28, 3.5 20, 3.5 11 C 3.5 6.8, 6.5 3.8, 10.5 3.8 C 13 3.8, 15 5, 16 7 C 17 5, 19 3.8, 21.5 3.8 C 25.5 3.8, 28.5 6.8, 28.5 11 C 28.5 20, 16 28, 16 28 Z" fill="currentColor"/>
+      </svg>
+      <span class="heart-line"></span>
+    </div>
   </footer>
 </main>
 </body>
