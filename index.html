@@ -231,10 +231,6 @@
     border-radius:1px;
     opacity:.5;
   }
-  @media (max-width:520px){
-    ol.items > li.feature{padding-left:52px}
-    ol.items > li.feature::after{left:28px}
-  }
   footer{
     margin-top:88px;
     padding-top:40px;
@@ -319,13 +315,62 @@
     body{animation:none;opacity:1}
     .heart-wrap{animation:none}
   }
-  @media (max-width:520px){
-    main{padding:48px 20px 72px}
-    header{margin-bottom:48px}
-    h1{font-size:25px}
-    h2{font-size:21px;margin:56px 0 24px}
-    ol.items > li{padding:24px 0 24px 38px}
-    ol.items > li::before{top:26px}
+  /* === Мобильная адаптация === */
+  @media (max-width:600px){
+    main{padding:44px 20px 64px}
+    header{margin-bottom:44px}
+    .avatar{width:84px;height:84px;margin-bottom:20px}
+    .kicker{font-size:13px;margin-bottom:12px;padding:0 8px}
+    h1{font-size:24px;line-height:1.22}
+    .meta{font-size:12px;letter-spacing:.06em}
+    h2{font-size:20px;margin:48px 0 22px}
+
+    /* Письмо чуть компактнее, но не теряет «голоса» */
+    .letter,
+    .letter p,
+    footer .letter p,
+    .intro .bridge{font-size:18px;line-height:1.5}
+    .letter p{margin-bottom:16px}
+    .intro .bridge{margin-top:22px}
+
+    /* Оптики плотнее */
+    .optics{margin-top:22px}
+    .optics li{padding:12px 0;font-size:15px}
+    .optics li em{font-size:13px}
+
+    /* Список */
+    ol.items > li{padding:24px 0 24px 36px}
+    ol.items > li::before{top:26px;font-size:12px}
+    ol.items > li p,
+    ol.items > li ul li{font-size:15.5px;line-height:1.55}
+    ol.items > li.feature{padding-left:46px}
+    ol.items > li.feature::after{left:24px;top:26px;bottom:26px}
+
+    /* Разделители — короче, чтобы вписывались в узкую колонку */
+    .rule-block{margin:36px auto}
+    .rule-block .rule-line{flex:0 0 56px}
+
+    /* Footer и сердце */
+    footer{margin-top:72px;padding-top:32px}
+    .signature{font-size:18px;margin-top:30px}
+    .signature strong{font-size:16px}
+    .signature span{font-size:11px;letter-spacing:.14em;margin-top:12px}
+    .heart-block{margin-top:32px;gap:16px}
+    .heart-line{flex:0 0 52px}
+    .heart-wrap,
+    .heart{width:44px;height:44px}
+  }
+
+  /* Совсем узкие экраны — iPhone SE и т.п. */
+  @media (max-width:360px){
+    main{padding:36px 16px 56px}
+    h1{font-size:22px}
+    .letter,
+    .letter p,
+    footer .letter p,
+    .intro .bridge{font-size:17px}
+    .rule-block .rule-line{flex:0 0 40px}
+    .heart-line{flex:0 0 36px}
   }
   ::selection{background:var(--accent);color:#fff}
 </style>
