@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#F8F4EE;
@@ -26,6 +26,7 @@
     --accent:#B5895A;
     --accent-soft:rgba(181,137,90,.08);
     --rule:#E4DDD2;
+    --heart:#C8483A;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -83,7 +84,29 @@
   }
   p{margin:0 0 16px}
   p:last-child{margin-bottom:0}
-  .intro p{margin-bottom:20px}
+
+  /* Письмо: вступление и финал — серифным, теплее и крупнее,
+     чтобы читались как личное обращение, а не как обвязка списков. */
+  .letter{
+    font-family:'Cormorant Garamond','Source Serif Pro',Georgia,serif;
+    font-size:21px;
+    line-height:1.5;
+    color:var(--text);
+    font-weight:500;
+    letter-spacing:.005em;
+  }
+  .letter p{margin:0 0 20px}
+  .letter p:last-child{margin-bottom:0}
+  .letter em{font-style:italic}
+  .intro .bridge{
+    font-family:'Cormorant Garamond','Source Serif Pro',Georgia,serif;
+    font-size:21px;
+    line-height:1.5;
+    color:var(--text);
+    font-weight:500;
+    margin-top:28px;
+  }
+  .intro .lead{margin-bottom:20px}
   .optics{
     list-style:none;
     padding:0;
@@ -157,36 +180,48 @@
     font-style:italic;
   }
   footer{
-    margin-top:96px;
-    padding-top:36px;
+    margin-top:88px;
+    padding-top:40px;
     border-top:1px solid var(--rule);
     text-align:center;
   }
-  footer p{
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.6;
-    margin-bottom:14px;
+  /* Заключение — продолжение письма, теми же серифами и того же тона */
+  footer .letter p{
+    color:var(--text);
+    font-size:21px;
+    line-height:1.5;
+    margin-bottom:18px;
   }
   .signature{
-    margin-top:32px;
+    margin-top:36px;
     color:var(--text);
+    font-family:'Cormorant Garamond','Source Serif Pro',Georgia,serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:20px;
+    line-height:1.5;
+  }
+  .signature strong{
+    font-style:normal;
     font-family:'Manrope',sans-serif;
     font-weight:500;
-    font-size:16px;
-    line-height:1.45;
+    font-size:17px;
+    display:block;
+    margin-top:4px;
   }
   .signature span{
     display:block;
     color:var(--muted);
+    font-family:'Manrope',sans-serif;
+    font-style:normal;
     font-weight:400;
-    font-size:13px;
-    letter-spacing:.04em;
+    font-size:12px;
+    letter-spacing:.16em;
     text-transform:uppercase;
-    margin-top:10px;
+    margin-top:14px;
   }
   .heart-block{
-    margin:40px auto 0;
+    margin:36px auto 0;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -196,19 +231,26 @@
     flex:0 0 72px;
     height:1px;
     background:var(--accent);
-    opacity:.45;
+    opacity:.5;
   }
   .heart{
     display:block;
-    width:38px;
-    height:38px;
-    color:var(--accent);
-    animation:pulse 2.8s ease-in-out infinite;
+    width:46px;
+    height:46px;
+    color:var(--heart);
     flex-shrink:0;
+    transform-origin:center;
+    animation:heartbeat 1.6s ease-in-out infinite;
+    filter:drop-shadow(0 2px 6px rgba(200,72,58,.25));
   }
-  @keyframes pulse{
-    0%,100%{transform:scale(1)}
-    50%{transform:scale(1.12)}
+  /* двойной удар + пауза, как у реального сердца */
+  @keyframes heartbeat{
+    0%   {transform:scale(1)}
+    12%  {transform:scale(1.22)}
+    24%  {transform:scale(1)}
+    36%  {transform:scale(1.22)}
+    48%  {transform:scale(1)}
+    100% {transform:scale(1)}
   }
   @media (max-width:520px){
     main{padding:48px 20px 72px}
@@ -229,14 +271,14 @@
     <p class="meta">Виктория Акатьева-Костылева · 14 мая 2026</p>
   </header>
 
-  <section class="intro">
+  <section class="intro letter">
     <p>Инесса и дорогая команда Кофемании, здравствуйте!</p>
 
     <p>Спасибо за день, который оставил много вдохновения, и за то, что приняли меня как полноценного участника, хотя я присоединилась к группе только накануне вечером в качестве гостя.</p>
 
     <p>Решила оформить свои впечатления развёрнуто. Это многосторонний взгляд, который, возможно, окажется полезен для следующих потоков стажировки.</p>
 
-    <p>Я смотрю на программу с четырёх профессиональных позиций как:</p>
+    <p class="lead">Я смотрю на программу с четырёх профессиональных позиций как:</p>
 
     <ul class="optics">
       <li>психолог, коуч и тренер<em>СПбГУ, Международный Эриксоновский Университет Коучинга</em></li>
@@ -245,7 +287,7 @@
       <li>организатор мероприятий и комьюнити-менеджер</li>
     </ul>
 
-    <p style="margin-top:28px;">Где-то эти оптики сходятся и подсвечивают одно и то же, где-то расходятся. Я постаралась показать обе линии — то, что особенно тронуло, и то, что, как мне кажется, может сделать следующие потоки ещё сильнее.</p>
+    <p class="bridge">Где-то эти оптики сходятся и подсвечивают одно и то же, где-то расходятся. Я постаралась показать обе линии — то, что особенно тронуло, и то, что, как мне кажется, может сделать следующие потоки ещё сильнее.</p>
   </section>
 
   <section>
@@ -378,9 +420,11 @@
   </section>
 
   <footer>
-    <p>Ещё раз спасибо за этот яркий насыщенный день — и за решение, которое лежит в основе самой стажировки: поделиться своим уникальным опытом.</p>
-    <p>Буду рада, если что-то из перечисленного окажется полезным.</p>
-    <p class="signature">С пожеланиями процветания,<br>Виктория Акатьева-Костылева<span>For Coffeemania with Love</span></p>
+    <div class="letter">
+      <p>Ещё раз спасибо за этот яркий насыщенный день — и за решение, которое лежит в основе самой стажировки: поделиться своим уникальным опытом.</p>
+      <p>Буду рада, если что-то из перечисленного окажется полезным.</p>
+    </div>
+    <p class="signature">С пожеланиями процветания,<br><strong>Виктория Акатьева-Костылева</strong><span>For Coffeemania with Love</span></p>
     <div class="heart-block" aria-hidden="true">
       <span class="heart-line"></span>
       <svg class="heart" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
