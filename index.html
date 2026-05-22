@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#F8F4EE;
@@ -40,7 +40,10 @@
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
     text-rendering:optimizeLegibility;
+    opacity:0;
+    animation:fadeIn .55s ease-out .05s forwards;
   }
+  @keyframes fadeIn{to{opacity:1}}
   main{
     max-width:720px;
     margin:0 auto;
@@ -48,16 +51,26 @@
   }
   header{
     text-align:center;
-    margin-bottom:64px;
+    margin-bottom:56px;
   }
   .avatar{
     width:96px;
     height:96px;
     border-radius:50%;
     object-fit:cover;
-    margin:0 auto 28px;
+    margin:0 auto 24px;
     display:block;
     box-shadow:0 1px 2px rgba(42,32,26,.06), 0 8px 24px rgba(42,32,26,.06);
+  }
+  .kicker{
+    display:block;
+    font-family:'Cormorant Garamond','Source Serif Pro',Georgia,serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:14px;
+    color:var(--accent);
+    letter-spacing:.02em;
+    margin:0 0 14px;
   }
   h1{
     font-family:'Manrope',sans-serif;
@@ -97,6 +110,7 @@
   }
   .letter p{margin:0 0 20px}
   .letter p:last-child{margin-bottom:0}
+  .letter p:first-child{font-weight:600}
   .letter em{font-style:italic}
   .intro .bridge{
     font-family:'Cormorant Garamond','Source Serif Pro',Georgia,serif;
@@ -107,6 +121,29 @@
     margin-top:28px;
   }
   .intro .lead{margin-bottom:20px}
+
+  /* Тонкий золотой разделитель — используется между intro и списком,
+     между списком и заключением, а также вокруг сердца. */
+  .rule-block{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:48px auto;
+  }
+  .rule-block .rule-line{
+    flex:0 0 96px;
+    height:1px;
+    background:var(--accent);
+    opacity:.45;
+  }
+  .rule-block .rule-dot{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--accent);
+    margin:0 12px;
+    opacity:.7;
+  }
   .optics{
     list-style:none;
     padding:0;
@@ -179,6 +216,25 @@
     color:var(--muted);
     font-style:italic;
   }
+  /* Усиление пункта про питание — самая ёмкая идея в списке */
+  ol.items > li.feature{
+    padding-left:60px;
+  }
+  ol.items > li.feature::after{
+    content:"";
+    position:absolute;
+    left:32px;
+    top:30px;
+    bottom:30px;
+    width:2px;
+    background:var(--accent);
+    border-radius:1px;
+    opacity:.5;
+  }
+  @media (max-width:520px){
+    ol.items > li.feature{padding-left:52px}
+    ol.items > li.feature::after{left:28px}
+  }
   footer{
     margin-top:88px;
     padding-top:40px;
@@ -221,36 +277,47 @@
     margin-top:14px;
   }
   .heart-block{
-    margin:36px auto 0;
+    margin:40px auto 0;
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:18px;
+    gap:22px;
   }
   .heart-line{
-    flex:0 0 72px;
+    flex:0 0 88px;
     height:1px;
     background:var(--accent);
     opacity:.5;
   }
+  .heart-wrap{
+    width:52px;
+    height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    animation:heartbeat 1.4s ease-in-out infinite;
+    transform-origin:center;
+    will-change:transform;
+  }
   .heart{
     display:block;
-    width:46px;
-    height:46px;
+    width:52px;
+    height:52px;
     color:var(--heart);
-    flex-shrink:0;
-    transform-origin:center;
-    animation:heartbeat 1.6s ease-in-out infinite;
-    filter:drop-shadow(0 2px 6px rgba(200,72,58,.25));
   }
   /* двойной удар + пауза, как у реального сердца */
   @keyframes heartbeat{
     0%   {transform:scale(1)}
-    12%  {transform:scale(1.22)}
-    24%  {transform:scale(1)}
-    36%  {transform:scale(1.22)}
-    48%  {transform:scale(1)}
+    14%  {transform:scale(1.26)}
+    28%  {transform:scale(1)}
+    42%  {transform:scale(1.26)}
+    56%  {transform:scale(1)}
     100% {transform:scale(1)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    body{animation:none;opacity:1}
+    .heart-wrap{animation:none}
   }
   @media (max-width:520px){
     main{padding:48px 20px 72px}
@@ -267,6 +334,7 @@
 <main>
   <header>
     <img class="avatar" src="assets/avatar.jpg" alt="Виктория Акатьева-Костылева" width="96" height="96">
+    <span class="kicker">письмо к Инессе Ермишкиной и команде Кофемании</span>
     <h1>Обратная связь по стажировке<br>«Кофемания. Про Бизнес»</h1>
     <p class="meta">Виктория Акатьева-Костылева · 14 мая 2026</p>
   </header>
@@ -289,6 +357,12 @@
 
     <p class="bridge">Где-то эти оптики сходятся и подсвечивают одно и то же, где-то расходятся. Я постаралась показать обе линии — то, что особенно тронуло, и то, что, как мне кажется, может сделать следующие потоки ещё сильнее.</p>
   </section>
+
+  <div class="rule-block" aria-hidden="true">
+    <span class="rule-line"></span>
+    <span class="rule-dot"></span>
+    <span class="rule-line"></span>
+  </div>
 
   <section>
     <h2>Что особенно тронуло</h2>
@@ -386,7 +460,7 @@
         <p>Участники с пищевыми ограничениями как правило встречаются на любом мероприятии — и они привыкли к молчанию организаторов в отношении пищевых нюансов. Сам вопрос (даже без гарантий) — это акт персональной заботы, который запоминается сильнее самой еды. И это совпадает с принципом, по которому Кофемания работает со своими сотрудниками и с гостями.</p>
       </li>
 
-      <li>
+      <li class="feature">
         <p><strong>Чуть подробнее про питание участников.</strong></p>
         <p><em class="note">Взгляд через призму нескольких оптик: как большой любитель нутрициологии, постоянный гость Кофемании с ЗОЖ-лайфстайлом и человек, который видел и согласовывал корпоративные кейтеринги.</em></p>
         <p>Кофемания — премиальный бренд в категории casual luxury, который публично говорит об умном меню для тех, кто заботится о качестве жизни через питание. Стажировка может отражать этот подход.</p>
@@ -419,6 +493,12 @@
     </ol>
   </section>
 
+  <div class="rule-block" aria-hidden="true">
+    <span class="rule-line"></span>
+    <span class="rule-dot"></span>
+    <span class="rule-line"></span>
+  </div>
+
   <footer>
     <div class="letter">
       <p>Ещё раз спасибо за этот яркий насыщенный день — и за решение, которое лежит в основе самой стажировки: поделиться своим уникальным опытом.</p>
@@ -427,9 +507,11 @@
     <p class="signature">С пожеланиями процветания,<br><strong>Виктория Акатьева-Костылева</strong><span>For Coffeemania with Love</span></p>
     <div class="heart-block" aria-hidden="true">
       <span class="heart-line"></span>
-      <svg class="heart" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-        <path d="M16 28 C 16 28, 3.5 20, 3.5 11 C 3.5 6.8, 6.5 3.8, 10.5 3.8 C 13 3.8, 15 5, 16 7 C 17 5, 19 3.8, 21.5 3.8 C 25.5 3.8, 28.5 6.8, 28.5 11 C 28.5 20, 16 28, 16 28 Z" fill="currentColor"/>
-      </svg>
+      <span class="heart-wrap">
+        <svg class="heart" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 28 C 16 28, 3.5 20, 3.5 11 C 3.5 6.8, 6.5 3.8, 10.5 3.8 C 13 3.8, 15 5, 16 7 C 17 5, 19 3.8, 21.5 3.8 C 25.5 3.8, 28.5 6.8, 28.5 11 C 28.5 20, 16 28, 16 28 Z" fill="currentColor"/>
+        </svg>
+      </span>
       <span class="heart-line"></span>
     </div>
   </footer>
