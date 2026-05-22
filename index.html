@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#F8F4EE;
@@ -34,7 +34,7 @@
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     font-size:17px;
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
@@ -102,7 +102,7 @@
      и с явным цветом, чтобы читались как личное обращение,
      а не как обвязка списков. */
   .letter{
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
     font-size:18px;
     line-height:1.6;
     color:var(--text);
@@ -117,7 +117,7 @@
   }
   .letter em{font-style:italic}
   .intro .bridge{
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
     font-size:18px;
     line-height:1.6;
     color:var(--text);
@@ -154,18 +154,37 @@
     margin:28px 0 0;
   }
   .optics li{
-    padding:14px 0;
+    position:relative;
+    padding:16px 0 16px 28px;
     border-bottom:1px solid var(--rule);
-    font-size:16px;
+    font-size:17px;
+    line-height:1.45;
     color:var(--text);
+    font-weight:500;
   }
-  .optics li:first-child{padding-top:18px;border-top:1px solid var(--rule)}
+  .optics li:first-child{
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+  }
+  .optics li::before{
+    content:"";
+    position:absolute;
+    left:6px;
+    top:24px;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .optics li:first-child::before{top:28px}
   .optics li em{
     display:block;
     color:var(--muted);
     font-style:normal;
-    font-size:14px;
-    margin-top:3px;
+    font-size:15px;
+    font-weight:400;
+    margin-top:4px;
+    line-height:1.45;
   }
   ol.items{
     padding:0;
@@ -252,7 +271,7 @@
   .signature{
     margin-top:32px;
     color:var(--text);
-    font-family:'Inter',sans-serif;
+    font-family:'Manrope',sans-serif;
     font-weight:400;
     font-size:17px;
     line-height:1.55;
@@ -294,28 +313,16 @@
     align-items:center;
     justify-content:center;
     flex-shrink:0;
-    animation:heartbeat 1.4s ease-in-out infinite;
-    transform-origin:center;
-    will-change:transform;
   }
   .heart{
     display:block;
     width:52px;
     height:52px;
     color:var(--heart);
-  }
-  /* двойной удар + пауза, как у реального сердца */
-  @keyframes heartbeat{
-    0%   {transform:scale(1)}
-    14%  {transform:scale(1.26)}
-    28%  {transform:scale(1)}
-    42%  {transform:scale(1.26)}
-    56%  {transform:scale(1)}
-    100% {transform:scale(1)}
+    overflow:visible;
   }
   @media (prefers-reduced-motion: reduce){
     body{animation:none;opacity:1}
-    .heart-wrap{animation:none}
   }
   /* === Мобильная адаптация === */
   @media (max-width:600px){
@@ -336,10 +343,12 @@
     .letter p{margin-bottom:16px}
     .intro .bridge{margin-top:20px}
 
-    /* Оптики плотнее */
+    /* Оптики: укрупнить и переразместить маркер */
     .optics{margin-top:20px}
-    .optics li{padding:12px 0;font-size:15px}
-    .optics li em{font-size:13px}
+    .optics li{padding:14px 0 14px 26px;font-size:16px;line-height:1.45}
+    .optics li em{font-size:14px;margin-top:4px}
+    .optics li::before{left:4px;top:22px;width:7px;height:7px}
+    .optics li:first-child::before{top:26px}
 
     /* Список */
     ol.items > li{padding:24px 0 24px 36px}
@@ -557,8 +566,10 @@
     <div class="heart-block" aria-hidden="true">
       <span class="heart-line"></span>
       <span class="heart-wrap">
-        <svg class="heart" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 28 C 16 28, 3.5 20, 3.5 11 C 3.5 6.8, 6.5 3.8, 10.5 3.8 C 13 3.8, 15 5, 16 7 C 17 5, 19 3.8, 21.5 3.8 C 25.5 3.8, 28.5 6.8, 28.5 11 C 28.5 20, 16 28, 16 28 Z" fill="currentColor"/>
+        <svg class="heart" viewBox="-16 -16 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 12 C 0 12, -12.5 4, -12.5 -5 C -12.5 -9.2, -9.5 -12.2, -5.5 -12.2 C -3 -12.2, -1 -11, 0 -9 C 1 -11, 3 -12.2, 5.5 -12.2 C 9.5 -12.2, 12.5 -9.2, 12.5 -5 C 12.5 4, 0 12, 0 12 Z" fill="currentColor">
+            <animateTransform attributeName="transform" attributeType="XML" type="scale" values="1;1.26;1;1.26;1;1;1;1" keyTimes="0;0.1;0.2;0.3;0.4;0.6;0.8;1" dur="1.4s" repeatCount="indefinite"/>
+          </path>
         </svg>
       </span>
       <span class="heart-line"></span>
